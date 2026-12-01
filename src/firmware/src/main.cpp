@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <pump.h>
+#include <moistureSensor.h>
 
 const int motorPin = 5;
 Pump pump{motorPin};
@@ -9,47 +10,48 @@ const int moisturePin = A0;
 const int dryValue = 595;
 const int wetValue = 239; 
 
+MoistureSensor mSensor{moisturePin, dryValue, wetValue};
+
 const byte numChars = 32;
 char receivedChars[numChars];
 bool newData = false;
 
 void setup() {
-  Serial.begin(9600);
-  pump.begin();
+	Serial.begin(9600);
+	pump.begin();
   
 }
 
 void loop() {
-  // TODO: Read from serial port on how long to pump, pump for that time, and then release pump. 
-
+  
 }
 
 
 void dataCheck() {
-  char endMarker = '\n';
-  char currentChar;
-  static byte currentPos = 0;
+	char endMarker = '\n';
+	char currentChar;
+	static byte currentPos = 0;
 
   while (Serial.available() > 0) {
-    currentChar = Serial.read();
+	currentChar = Serial.read();
 
-    if (currentChar != endMarker) {
-      if (currentChar != '\r') {
-        receivedChars[currentPos] = currentChar;
-        currentPos++;
+	if (currentChar != endMarker) {
+	  if (currentChar != '\r') {
+		receivedChars[currentPos] = currentChar;
+		currentPos++;
 
-        if (currentPos >= numChars) {
-          currentPos = numChars - 1;
-        }
+		if (currentPos >= numChars) {
+		  currentPos = numChars - 1;
+		}
 
-      }
-    } 
-    else {
-      receivedChars[currentPos] = '\0';
-      currentPos = 0;
-      newData = true;
+	  }
+	} 
+	else {
+	  receivedChars[currentPos] = '\0';
+	  currentPos = 0;
+	  newData = true;
 
-    }
+	}
   }
 }
 

@@ -1,23 +1,21 @@
 #include <Arduino.h>
 #include <pump.h>
 
-Pump::Pump(int pin) {
-  _pin = pin;
-
-}  
+Pump::Pump(int pin)
+	: pin(pin) {}  
 
 void Pump::begin() {
-  pinMode(_pin, OUTPUT);
-
+	pinMode(pin, OUTPUT);
+	
 }
 
 void Pump::on() {
-  digitalWrite(_pin, HIGH);
-
+	digitalWrite(pin, HIGH);
+	
 }
 
 void Pump::off() {
-  digitalWrite(_pin, LOW);
-
+	digitalWrite(pin, LOW);
+	
 }
 
