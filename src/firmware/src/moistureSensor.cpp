@@ -10,6 +10,7 @@ int MoistureSensor::toPercent(int sensorValue) const {
 
 void MoistureSensor::begin() {
   pinMode(pin, INPUT);
+  analogReference(EXTERNAL);
 }
 
 int MoistureSensor::readSensor() const {

@@ -7,8 +7,8 @@ Pump pump{motorPin};
 
 const int moisturePin = A0;
 
-const int dryValue = 468;
-const int wetValue = 172; 
+const int dryValue = 677;
+const int wetValue = 227; 
 
 MoistureSensor mSensor{moisturePin, dryValue, wetValue};
 
