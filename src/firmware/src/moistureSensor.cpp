@@ -15,5 +15,5 @@ void MoistureSensor::begin() {
 int MoistureSensor::readSensor() const {
     int rawSensorValue = analogRead(pin);
     int percentValue = toPercent(rawSensorValue);
-    return percentValue;
+    return constrain(percentValue, 0, 100);
 }

@@ -7,8 +7,8 @@ Pump pump{motorPin};
 
 const int moisturePin = A0;
 
-const int dryValue = 595;
-const int wetValue = 239; 
+const int dryValue = 468;
+const int wetValue = 172; 
 
 MoistureSensor mSensor{moisturePin, dryValue, wetValue};
 
@@ -18,12 +18,16 @@ bool newData = false;
 
 void setup() {
 	Serial.begin(9600);
-	pump.begin();
+	mSensor.begin();
+  Serial.println("------ Begin -------");
   
 }
 
 void loop() {
-  
+  int rawValue = mSensor.readSensor();
+  Serial.print("High-res raw reading: ");
+  Serial.println(rawValue);
+  delay(1000);
 }
 
 
